@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: taiki-e/install-action@cacb6ed269edb831ba72fda5a62965b5459c4adb # cargo-hack
+      - uses: taiki-e/install-action@0124f69007f0371b36b3b3e36b5ca2a058ffc210 # cargo-hack
       - run: cargo hack check --rust-version --no-dev-deps
 
   docs:
@@ -85,7 +85,7 @@ jobs:
         with:
           components: llvm-tools-preview
           toolchain: ${{ env.RUST_NIGHTLY_VERSION }}
-      - uses: taiki-e/install-action@25b140e6695dfb697fa2c3fd8e6ac3e727abcb89 # cargo-llvm-cov
+      - uses: taiki-e/install-action@dd6a4e8c5a973dd00c4f8f778734cdb021383565 # cargo-llvm-cov
       - run: cargo llvm-cov --all-features --doctests --lcov --output-path lcov.info
       - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
         with:
