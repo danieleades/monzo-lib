@@ -27,7 +27,7 @@ where
 
     fn query(&self) -> Option<&dyn erased_serde::Serialize> {
         if self.expand_merchant {
-            Some(&("expand[]", "merchant"))
+            Some(&[("expand[]", "merchant")])
         } else {
             None
         }
@@ -57,5 +57,24 @@ where
     /// Consume the request and return the [`Transaction`]
     pub async fn send(self) -> Result<Transaction> {
         self.client.handle_request(&self).await
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::{endpoints::Endpoint, Client};
+
+    #[test]
+    fn expand_merchant() {
+        let client = Client::new("ACCESS_TOKEN");
+        let transaction = client.transaction("TRANSACTION_ID").expand_merchant();
+
+        let request = reqwest::Client::new()
+            .get("https://example.com")
+            .query(transaction.query().unwrap())
+            .build()
+            .unwrap();
+
+        assert_eq!(request.url().query(), Some("expand%5B%5D=merchant"));
     }
 }
