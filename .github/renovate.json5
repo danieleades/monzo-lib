@@ -12,17 +12,12 @@
   "automerge": true,
 
   "packageRules": [
-    // Crates in the public API: a breaking bump is breaking for our users too.
+    // Crates in the public API: a breaking update is breaking for our users too.
     {
-      "matchPackageNames": ["jiff", "serde", "serde_json"],
-      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["jiff", "reqwest", "serde", "serde_json"],
+      "matchJsonata": ["isBreaking"],
       "automerge": false,
-    },
-    // As above, but Renovate classes breaking 0.x bumps as "minor".
-    {
-      "matchPackageNames": ["reqwest"],
-      "matchUpdateTypes": ["major", "minor"],
-      "automerge": false,
+      "commitMessagePrefix": "feat(deps)!:",
     },
     // Nightlies publish daily; refresh the pinned toolchain monthly instead.
     {
