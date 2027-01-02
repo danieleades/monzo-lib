@@ -10,7 +10,7 @@ mod refresh {
 
     /// The response received from the Monzo API after a successful request to
     /// refresh the authentication.
-    #[derive(Deserialize, Debug)]
+    #[derive(Deserialize)]
     pub struct Response {
         /// New access token for authorising requests against the Monzo API
         pub access_token: String,

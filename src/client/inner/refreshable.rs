@@ -1,3 +1,5 @@
+use std::fmt;
+
 use crate::{
     client,
     client::{Client, Inner},
@@ -9,7 +11,7 @@ use crate::{
 ///
 /// This client can refresh it's own access token if it expires
 /// See the individual methods for descriptions of the API endpoints.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 #[must_use]
 pub struct Refreshable {
     quick_client: client::inner::Quick,
@@ -17,6 +19,17 @@ pub struct Refreshable {
     client_id: String,
     client_secret: String,
     refresh_token: String,
+}
+
+impl fmt::Debug for Refreshable {
+    /// Leaves out the client secret and the tokens, so that they don't end up
+    /// in logs.
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Refreshable")
+            .field("quick_client", &self.quick_client)
+            .field("client_id", &self.client_id)
+            .finish_non_exhaustive()
+    }
 }
 
 impl Client<Refreshable> {
@@ -97,5 +110,26 @@ impl client::Inner for Refreshable {
 
     fn url(&self) -> &str {
         self.quick_client.url()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::Client;
+
+    #[test]
+    fn debug_leaves_out_secrets() {
+        let client = Client::new("ACCESS_TOKEN").with_refresh_tokens(
+            "CLIENT_ID",
+            "CLIENT_SECRET",
+            "REFRESH_TOKEN",
+        );
+
+        let debug = format!("{client:?}");
+
+        assert!(debug.contains("CLIENT_ID"));
+        for secret in ["ACCESS_TOKEN", "CLIENT_SECRET", "REFRESH_TOKEN"] {
+            assert!(!debug.contains(secret));
+        }
     }
 }

@@ -1,3 +1,5 @@
+use std::fmt;
+
 use crate::{client, client::Client, endpoints::Endpoint};
 
 /// A quick and dirty Monzo API client.
@@ -5,12 +7,21 @@ use crate::{client, client::Client, endpoints::Endpoint};
 /// This client is easy to construct, because all you need is an access token.
 /// This client is not capable of refreshing the access token, hence this must
 /// be managed externally.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 #[must_use]
 pub struct Quick {
     http_client: reqwest::Client,
     access_token: String,
     url: String,
+}
+
+impl fmt::Debug for Quick {
+    /// Leaves out the access token, so that it doesn't end up in logs.
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Quick")
+            .field("url", &self.url)
+            .finish_non_exhaustive()
+    }
 }
 
 impl Client<Quick> {
