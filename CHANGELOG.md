@@ -6,6 +6,70 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0](https://github.com/danieleades/monzo-lib/compare/v0.7.1...v0.8.0) - 2027-01-02
+
+### Added
+
+- [**breaking**] replace chrono with jiff ([#249](https://github.com/danieleades/monzo-lib/pull/249))
+
+### Fixed
+
+- send feed items as a form and accept the reply ([#296](https://github.com/danieleades/monzo-lib/pull/296))
+- expand the merchant of a single transaction ([#297](https://github.com/danieleades/monzo-lib/pull/297))
+- leave secrets out of the debug output ([#300](https://github.com/danieleades/monzo-lib/pull/300))
+- *(ci)* run the PR title check on pull_request ([#295](https://github.com/danieleades/monzo-lib/pull/295))
+
+### Other
+
+- *(deps)* mark breaking updates of public dependencies as breaking ([#303](https://github.com/danieleades/monzo-lib/pull/303))
+- *(deps)* don't automerge breaking jiff updates ([#302](https://github.com/danieleades/monzo-lib/pull/302))
+- *(deps)* update taiki-e/install-action digest ([#294](https://github.com/danieleades/monzo-lib/pull/294))
+- *(deps)* update rust crate reqwest to v0.13.6 ([#293](https://github.com/danieleades/monzo-lib/pull/293))
+- *(deps)* update taiki-e/install-action digest ([#291](https://github.com/danieleades/monzo-lib/pull/291))
+- *(deps)* update dependency rust to nightly-2027-01-01 ([#292](https://github.com/danieleades/monzo-lib/pull/292))
+- *(deps)* update rust crate thiserror to v2.0.27 ([#290](https://github.com/danieleades/monzo-lib/pull/290))
+- *(deps)* update taiki-e/install-action digest ([#289](https://github.com/danieleades/monzo-lib/pull/289))
+- *(deps)* update rust crate tokio to v1.55.1 ([#288](https://github.com/danieleades/monzo-lib/pull/288))
+- *(deps)* update taiki-e/install-action digest ([#287](https://github.com/danieleades/monzo-lib/pull/287))
+- *(deps)* update taiki-e/install-action digest ([#286](https://github.com/danieleades/monzo-lib/pull/286))
+- *(deps)* update amannn/action-semantic-pull-request digest to b0fd9c2 ([#284](https://github.com/danieleades/monzo-lib/pull/284))
+- *(deps)* update taiki-e/install-action digest ([#285](https://github.com/danieleades/monzo-lib/pull/285))
+- *(deps)* update marcoieni/release-plz-action digest to 657f8e1 ([#283](https://github.com/danieleades/monzo-lib/pull/283))
+- *(deps)* update rust crate thiserror to v2.0.24 ([#282](https://github.com/danieleades/monzo-lib/pull/282))
+- *(deps)* update taiki-e/install-action digest ([#281](https://github.com/danieleades/monzo-lib/pull/281))
+- *(deps)* update rust crate thiserror to v2.0.23 ([#280](https://github.com/danieleades/monzo-lib/pull/280))
+- *(deps)* update rust crate thiserror to v2.0.22 ([#279](https://github.com/danieleades/monzo-lib/pull/279))
+- *(deps)* update taiki-e/install-action digest ([#278](https://github.com/danieleades/monzo-lib/pull/278))
+- *(deps)* update taiki-e/install-action digest ([#277](https://github.com/danieleades/monzo-lib/pull/277))
+- *(deps)* update codecov/codecov-action digest to 84b9289 ([#276](https://github.com/danieleades/monzo-lib/pull/276))
+- *(deps)* update taiki-e/install-action digest ([#274](https://github.com/danieleades/monzo-lib/pull/274))
+- *(deps)* update taiki-e/install-action digest ([#265](https://github.com/danieleades/monzo-lib/pull/265))
+- *(deps)* update dtolnay/rust-toolchain digest ([#263](https://github.com/danieleades/monzo-lib/pull/263))
+- *(deps)* update marcoieni/release-plz-action digest to 9e6a522 ([#264](https://github.com/danieleades/monzo-lib/pull/264))
+- *(deps)* lock file maintenance ([#273](https://github.com/danieleades/monzo-lib/pull/273))
+- *(deps)* update dependency rust to nightly-2026-12-01 ([#262](https://github.com/danieleades/monzo-lib/pull/262))
+- *(deps)* update rust crate jiff to v1.0.3 ([#261](https://github.com/danieleades/monzo-lib/pull/261))
+- *(deps)* remove unused MPL-2.0 from cargo-deny license allowlist ([#260](https://github.com/danieleades/monzo-lib/pull/260))
+- *(deps)* lock file maintenance ([#259](https://github.com/danieleades/monzo-lib/pull/259))
+- *(deps)* update rust crate clap to v4.6.10 ([#252](https://github.com/danieleades/monzo-lib/pull/252))
+- *(deps)* update embarkstudios/cargo-deny-action digest to bb119f7 ([#258](https://github.com/danieleades/monzo-lib/pull/258))
+- *(deps)* update taiki-e/install-action digest ([#257](https://github.com/danieleades/monzo-lib/pull/257))
+- *(deps)* update taiki-e/install-action digest ([#256](https://github.com/danieleades/monzo-lib/pull/256))
+- *(deps)* update embarkstudios/cargo-deny-action digest to 81891ab ([#255](https://github.com/danieleades/monzo-lib/pull/255))
+- *(deps)* update amannn/action-semantic-pull-request digest to 66e7292 ([#254](https://github.com/danieleades/monzo-lib/pull/254))
+- *(deps)* lock file maintenance ([#253](https://github.com/danieleades/monzo-lib/pull/253))
+- *(deps)* update taiki-e/install-action digest ([#251](https://github.com/danieleades/monzo-lib/pull/251))
+- *(deps)* update embarkstudios/cargo-deny-action digest to 17aeb3c ([#245](https://github.com/danieleades/monzo-lib/pull/245))
+- *(deps)* update taiki-e/install-action digest ([#244](https://github.com/danieleades/monzo-lib/pull/244))
+- *(deps)* update rust crate clap to v4.6.8 ([#246](https://github.com/danieleades/monzo-lib/pull/246))
+- *(deps)* update amannn/action-semantic-pull-request digest to c5e23b7 ([#247](https://github.com/danieleades/monzo-lib/pull/247))
+- *(deps)* ignore chrono unmaintained advisory ([#250](https://github.com/danieleades/monzo-lib/pull/250))
+- *(deps)* update embarkstudios/cargo-deny-action digest to 70f8153 ([#243](https://github.com/danieleades/monzo-lib/pull/243))
+- *(deps)* lock file maintenance ([#242](https://github.com/danieleades/monzo-lib/pull/242))
+- *(deps)* update taiki-e/install-action digest ([#241](https://github.com/danieleades/monzo-lib/pull/241))
+- *(deps)* update dtolnay/rust-toolchain digest ([#240](https://github.com/danieleades/monzo-lib/pull/240))
+- *(deps)* update taiki-e/install-action digest ([#238](https://github.com/danieleades/monzo-lib/pull/238))
+
 ## [0.7.1](https://github.com/danieleades/monzo-lib/compare/v0.7.0...v0.7.1) - 2026-11-09
 
 ### Other
