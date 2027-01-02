@@ -14,13 +14,13 @@
   "packageRules": [
     // Crates in the public API: a breaking bump is breaking for our users too.
     {
-      "matchPackageNames": ["serde", "serde_json"],
+      "matchPackageNames": ["jiff", "serde", "serde_json"],
       "matchUpdateTypes": ["major"],
       "automerge": false,
     },
     // As above, but Renovate classes breaking 0.x bumps as "minor".
     {
-      "matchPackageNames": ["chrono", "reqwest"],
+      "matchPackageNames": ["reqwest"],
       "matchUpdateTypes": ["major", "minor"],
       "automerge": false,
     },
