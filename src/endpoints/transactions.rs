@@ -119,6 +119,7 @@ pub enum DeclineReason {
     DecisioningEngineHardDecline,
 
     /// All other errors
+    #[serde(other)]
     Other,
 }
 
@@ -190,7 +191,7 @@ pub enum Since {
 #[cfg(test)]
 mod tests {
     #![allow(clippy::too_many_lines, clippy::non_ascii_literal)]
-    use super::{Pagination, Since, Transaction};
+    use super::{DeclineReason, Pagination, Since, Transaction};
 
     #[test]
     fn deserialise_expanded_transaction() {
@@ -382,6 +383,14 @@ mod tests {
 
         let new = raw.replace("DECISIONING_ENGINE_HARD_DECLINE", "CARD_CLOSED");
         serde_json::from_str::<Transaction>(&new).expect("couldn't decode Transaction from json");
+    }
+
+    #[test]
+    fn deserialise_unknown_decline_reason() {
+        for raw in [r#""OTHER""#, r#""SOMETHING_NEW""#] {
+            let reason: DeclineReason = serde_json::from_str(raw).unwrap();
+            assert_eq!(reason, DeclineReason::Other);
+        }
     }
 
     #[test]

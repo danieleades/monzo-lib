@@ -73,6 +73,10 @@ pub enum Type {
 
     /// A monzo loan account
     UkLoan,
+
+    /// Any other type of account
+    #[serde(other)]
+    Other,
 }
 
 #[derive(Deserialize, Debug, PartialEq, Eq, Hash, Clone)]
@@ -230,6 +234,21 @@ mod tests {
             ]
         }"#
         ; "uk_loan"
+    )]
+    #[test_case(
+        r#"{
+            "id": "acc_0000",
+            "closed": false,
+            "created": "2024-01-01T00:00:00.000Z",
+            "description": "new_0000",
+            "type": "uk_something_new",
+            "currency": "GBP",
+            "country_code": "GB",
+            "owners": [],
+            "account_number": "12345678",
+            "sort_code": "040004"
+        }"#
+        ; "unknown type"
     )]
     fn parse_account(json_data: &str) {
         let _account: Account = serde_json::from_str(json_data).unwrap();
