@@ -86,8 +86,8 @@ impl Client {
     {
         let response = f().await;
 
-        if response.is_err() {
-            tracing::warn!("authentication failed, access token may have expired");
+        if matches!(response, Err(monzo::Error::AuthExpired)) {
+            tracing::warn!("access token has expired");
             self.refresh_auth().await?;
             return f().await;
         }
