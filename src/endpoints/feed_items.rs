@@ -3,7 +3,7 @@
 pub use basic::Request as Basic;
 
 pub(crate) mod basic {
-    use serde::Serialize;
+    use serde::{de::IgnoredAny, Serialize};
 
     use crate::{client, endpoints::Endpoint, Result};
 
@@ -102,7 +102,10 @@ pub(crate) mod basic {
 
         /// Consume and send the [`Request`].
         pub async fn send(self) -> Result<()> {
-            self.client.handle_request(&self).await
+            // the API replies with an empty object
+            let _: IgnoredAny = self.client.handle_request(&self).await?;
+
+            Ok(())
         }
     }
 
@@ -116,7 +119,7 @@ pub(crate) mod basic {
             "/feed"
         }
 
-        fn json(&self) -> Option<&dyn erased_serde::Serialize> {
+        fn form(&self) -> Option<&dyn erased_serde::Serialize> {
             Some(&self.payload)
         }
     }
@@ -157,5 +160,31 @@ pub(crate) mod basic {
 
         #[serde(flatten)]
         params: Params<'a>,
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use crate::{endpoints::Endpoint, Client};
+
+        #[test]
+        fn is_sent_as_a_form() {
+            let client = Client::new("ACCESS_TOKEN");
+            let item = client
+                .basic_feed_item("ACCOUNT_ID", "TITLE", "IMAGE_URL")
+                .url("https://example.com")
+                .body("BODY");
+
+            let request = reqwest::Client::new()
+                .post("https://example.com")
+                .form(item.form().unwrap())
+                .build()
+                .unwrap();
+
+            assert_eq!(
+                request.body().unwrap().as_bytes().unwrap(),
+                b"account_id=ACCOUNT_ID&type=basic&url=https%3A%2F%2Fexample.com\
+                &params%5Btitle%5D=TITLE&params%5Bimage_url%5D=IMAGE_URL&params%5Bbody%5D=BODY"
+            );
+        }
     }
 }
