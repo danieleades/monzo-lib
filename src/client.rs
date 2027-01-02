@@ -7,7 +7,7 @@ use tracing::instrument;
 
 use crate::{
     endpoints::{accounts, balance, feed_items, pots, transactions, who_am_i, Endpoint},
-    Result,
+    Error, Result,
 };
 
 pub mod inner;
@@ -297,6 +297,6 @@ where
     if status.is_success() {
         Ok(serde_json::from_slice(&response.bytes().await?)?)
     } else {
-        Err(status.into())
+        Err(Error::from_response(status, response.text().await?))
     }
 }
