@@ -2,7 +2,7 @@
 
 use std::future::Future;
 
-use monzo::{inner_client::Refreshable, Balance, Pot};
+use monzo::{inner_client::Refreshable, Balance, Deposit, Pot, Withdrawal};
 use serde::{Deserialize, Serialize};
 use tokio::sync::{Mutex, RwLock};
 
@@ -46,36 +46,14 @@ impl Client {
             .await
     }
 
-    pub async fn withdraw_from_pot(
-        &self,
-        pot_id: &str,
-        destination_account_id: &str,
-        amount: u32,
-    ) -> monzo::Result<Pot> {
-        self.with_retry(|| async {
-            self.client
-                .read()
-                .await
-                .withdraw_from_pot(pot_id, destination_account_id, amount)
-                .await
-        })
-        .await
+    pub async fn withdraw_from_pot(&self, withdrawal: &Withdrawal) -> monzo::Result<Pot> {
+        self.with_retry(|| async { self.client.read().await.withdraw_from_pot(withdrawal).await })
+            .await
     }
 
-    pub async fn deposit_into_pot(
-        &self,
-        pot_id: &str,
-        source_account_id: &str,
-        amount: u32,
-    ) -> monzo::Result<Pot> {
-        self.with_retry(|| async {
-            self.client
-                .read()
-                .await
-                .deposit_into_pot(pot_id, source_account_id, amount)
-                .await
-        })
-        .await
+    pub async fn deposit_into_pot(&self, deposit: &Deposit) -> monzo::Result<Pot> {
+        self.with_retry(|| async { self.client.read().await.deposit_into_pot(deposit).await })
+            .await
     }
 
     async fn with_retry<F, Fut, R>(&self, f: F) -> monzo::Result<R>

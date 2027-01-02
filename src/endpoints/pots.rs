@@ -1,6 +1,7 @@
 //! endpoints for working with Monzo pots
 
 use jiff::Timestamp;
+use rand::{distr::Alphanumeric, rng, RngExt};
 use serde::Deserialize;
 
 use crate::endpoints::utils::empty_string_as_none;
@@ -8,9 +9,18 @@ use crate::endpoints::utils::empty_string_as_none;
 mod list;
 pub use list::Request as List;
 mod deposit;
-pub use deposit::Request as Deposit;
+pub use deposit::Deposit;
 mod withdraw;
-pub use withdraw::Request as Withdraw;
+pub use withdraw::Withdrawal;
+
+/// A new id which Monzo uses to recognise a transfer that is sent again
+fn dedupe_id() -> String {
+    rng()
+        .sample_iter(&Alphanumeric)
+        .map(char::from)
+        .take(10)
+        .collect()
+}
 
 /// Representation of a Monzo pot
 #[derive(Deserialize, Debug, Clone, PartialEq, Eq)]

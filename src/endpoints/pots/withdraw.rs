@@ -1,13 +1,51 @@
 use serde::Serialize;
 
+use super::dedupe_id;
 use crate::endpoints::Endpoint;
 
-pub struct Request<'a> {
+/// A withdrawal from a pot
+///
+/// Each value is a single withdrawal. If you don't know whether it went
+/// through, for example after a timeout, send the same value again: Monzo
+/// recognises it, and the money only moves once.
+///
+/// # Example
+/// ```no_run
+/// # use monzo::{Client, Withdrawal};
+/// # #[tokio::main]
+/// # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+/// # let client = Client::new("ACCESS_TOKEN");
+/// let withdrawal = Withdrawal::new("POT_ID", "ACCOUNT_ID", 100);
+///
+/// if client.withdraw_from_pot(&withdrawal).await.is_err() {
+///     client.withdraw_from_pot(&withdrawal).await?;
+/// }
+/// # Ok(())
+/// # }
+/// ```
+#[derive(Debug)]
+#[must_use]
+pub struct Withdrawal {
     endpoint: String,
-    form: Form<'a>,
+    form: Form,
 }
 
-impl Endpoint for Request<'_> {
+impl Withdrawal {
+    /// Withdraw `amount`, in the minor units of the currency, from a pot into
+    /// an account
+    pub fn new(pot_id: &str, destination_account_id: &str, amount: u32) -> Self {
+        Self {
+            endpoint: format!("/pots/{pot_id}/withdraw"),
+            form: Form {
+                destination_account_id: destination_account_id.into(),
+                amount,
+                dedupe_id: dedupe_id(),
+            },
+        }
+    }
+}
+
+impl Endpoint for Withdrawal {
     const METHOD: reqwest::Method = reqwest::Method::PUT;
 
     fn endpoint(&self) -> &str {
@@ -19,31 +57,22 @@ impl Endpoint for Request<'_> {
     }
 }
 
-impl<'a> Request<'a> {
-    pub(crate) fn new(pot_id: &'a str, destination_account_id: &'a str, amount: u32) -> Self {
-        use rand::{distr::Alphanumeric, rng, RngExt};
-
-        let endpoint = format!("/pots/{pot_id}/withdraw");
-
-        let dedupe_id: String = rng()
-            .sample_iter(&Alphanumeric)
-            .map(char::from)
-            .take(10)
-            .collect();
-
-        let form = Form {
-            destination_account_id,
-            amount,
-            dedupe_id,
-        };
-
-        Self { endpoint, form }
-    }
-}
-
 #[derive(Debug, Serialize)]
-struct Form<'a> {
-    destination_account_id: &'a str,
+struct Form {
+    destination_account_id: String,
     amount: u32,
     dedupe_id: String,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Withdrawal;
+
+    #[test]
+    fn every_withdrawal_has_its_own_dedupe_id() {
+        let first = Withdrawal::new("POT_ID", "ACCOUNT_ID", 100);
+        let second = Withdrawal::new("POT_ID", "ACCOUNT_ID", 100);
+
+        assert_ne!(first.form.dedupe_id, second.form.dedupe_id);
+    }
 }

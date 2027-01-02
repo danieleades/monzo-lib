@@ -199,27 +199,18 @@ where
     }
 
     /// Deposit money into a pot
-    pub async fn deposit_into_pot(
-        &self,
-        pot_id: &str,
-        source_account_id: &str,
-        amount: u32,
-    ) -> Result<pots::Pot> {
-        self.inner_client
-            .handle_request(&pots::Deposit::new(pot_id, source_account_id, amount))
-            .await
+    ///
+    /// To retry a deposit, pass the same [`Deposit`](pots::Deposit) again.
+    pub async fn deposit_into_pot(&self, deposit: &pots::Deposit) -> Result<pots::Pot> {
+        self.inner_client.handle_request(deposit).await
     }
 
     /// Withdraw money from a pot
-    pub async fn withdraw_from_pot(
-        &self,
-        pot_id: &str,
-        destination_account_id: &str,
-        amount: u32,
-    ) -> Result<pots::Pot> {
-        self.inner_client
-            .handle_request(&pots::Withdraw::new(pot_id, destination_account_id, amount))
-            .await
+    ///
+    /// To retry a withdrawal, pass the same [`Withdrawal`](pots::Withdrawal)
+    /// again.
+    pub async fn withdraw_from_pot(&self, withdrawal: &pots::Withdrawal) -> Result<pots::Pot> {
+        self.inner_client.handle_request(withdrawal).await
     }
 
     /// Get a list of transactions
